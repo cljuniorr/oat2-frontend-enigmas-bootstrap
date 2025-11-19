@@ -1,0 +1,62 @@
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.game-container {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.image-card {
+    cursor: pointer;
+    border: 3px solid transparent;
+    border-radius: 10px;
+    transition: all 0.3s;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.image-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.image-card.selected {
+    border-color: #28a745;
+    background-color: #d4edda;
+}
+
+.image-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    border-radius: 5px;
+    background-color: #f8f9fa;
+}
+
+.result-container {
+    display: none;
+    text-align: center;
+    padding: 30px;
+}
+
+.result-container img {
+    max-width: 300px;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+h1 {
+    color: #667eea;
+    font-weight: bold;
+}
+
+.error-msg {
+    color: #dc3545;
+    font-weight: bold;
+    margin-top: 20px;
+}

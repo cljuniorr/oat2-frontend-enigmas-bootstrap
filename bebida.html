@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/bebida-style.css">
+    <title>Adivinhe a Bebida</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <div class="container">
+        <div class="game-container">
+            <div id="gameArea">
+                <h1 class="text-center mb-4">Consegue Adivinhar Qual a Minha Bebida Favorita?</h1>
+                
+                <div class="row justify-content-center" id="imagesGrid">
+                    <div class="col-md-4 col-6">
+                        <div class="image-card" data-id="cai" onclick="selectImage(this)">
+                            <img src="/fotos/caindo.avif" alt="Algo Caindo">
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="image-card" data-id="cartas" onclick="selectImage(this)">
+                            <img src="/fotos/cartapar.jpg" alt="Par de Cartas">
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="image-card" data-id="pi" onclick="selectImage(this)">
+                            <img src="/fotos/pi.jpg" alt="Símbolo Pi">
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="image-card" data-id="rosca" onclick="selectImage(this)">
+                            <img src="/fotos/rosca.JPG" alt="Rosca">
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="image-card" data-id="velho" onclick="selectImage(this)">
+                            <img src="/fotos/velho.jpg" alt="Envelhecido">
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="image-card" data-id="rinha" onclick="selectImage(this)">
+                            <img src="/fotos/rinha.jpeg" alt="Rinha de Galo">
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="image-card" data-id="nevada" onclick="selectImage(this)">
+                            <img src="/fotos/nevada.png" alt="Nevada">
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="image-card" data-id="cerveja" onclick="selectImage(this)">
+                            <img src="/fotos/cerveja.webp" alt="Cerveja">
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="image-card" data-id="talco" onclick="selectImage(this)">
+                            <img src="/fotos/talco.webp" alt="Talco">
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="image-card" data-id="gelo" onclick="selectImage(this)">
+                            <img src="/fotos/gelo.webp" alt="Gelo">
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="errorMsg" class="error-msg text-center"></div>
+            </div>
+            
+            <div id="resultArea" class="result-container">
+
+                <img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=400&h=400&fit=crop" alt="Caipirinha">
+                <h3 class="mt-3">Uma caipirinha gelada é sempre bom, não é mesmo?</h3>
+                <button class="btn btn-primary btn-lg mt-4" onclick="startChallenges()">Siga em frente, meu jovem! >> </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let selectedImages = [];
+        const correctSequence = ['cai', 'pi', 'rinha'];
+
+        function selectImage(element) {
+            const imageId = element.getAttribute('data-id');
+            
+            if (element.classList.contains('selected')) {
+                element.classList.remove('selected');
+                selectedImages = selectedImages.filter(id => id !== imageId);
+            } else {
+                if (selectedImages.length < 3) {
+                    element.classList.add('selected');
+                    selectedImages.push(imageId);
+                    
+                    if (selectedImages.length === 3) {
+                        checkAnswer();
+                    }
+                }
+            }
+        }
+
+        function checkAnswer() {
+            const isCorrect = correctSequence.every(id => selectedImages.includes(id)) && 
+                            selectedImages.length === 3;
+            
+            if (isCorrect) {
+                document.getElementById('gameArea').style.display = 'none';
+                document.getElementById('resultArea').style.display = 'block';
+            } else {
+                showError();
+            }
+        }
+
+        function showError() {
+            const errorMsg = document.getElementById('errorMsg');
+            errorMsg.textContent = '❌ Parabéns por errar. Tente novamente, verme!';
+            
+            setTimeout(() => {
+                resetGame();
+            }, 2000);
+        }
+
+        function resetGame() {
+            selectedImages = [];
+            document.querySelectorAll('.image-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.getElementById('errorMsg').textContent = '';
+        }
+        function startChallenges(){
+            window.location.href = '/maquinadofuturo.html';
+        }
+    </script>
+</body>
+</html>

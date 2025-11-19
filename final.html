@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="finalstyle.css">
+    <title>O Prazer da Descoberta</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+</head>
+<body>
+
+    <div class="container container-custom">
+        <!-- Frase de Impacto (Atualizada) -->
+        <p class="impact-quote">
+            Você não é um burro falante. Você é um... falante burro!
+            Agora desfrute da satisfação de concluir uma atividade inútil.
+        </p>
+
+        <!-- Imagem do Burro (Placeholder) -->
+        <img 
+            src="/fotos/burrodoshrek.webp" 
+            class="img-fluid img-donkey" 
+            alt="Imagem do Burro do Shrek como placeholder. O Burro está sorrindo."
+            onerror="this.onerror=null;this.src='https://placehold.co/400x300/404040/FFFFFF?text=Imagem%20Indisponível';"
+        >
+
+        <!-- Botões -->
+        <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+            <!-- Botão 1: Não faz nada além de recarregar (opcionalmente) -->
+            <button onclick="window.location.reload();" class="btn btn-warning btn-lg px-4 me-sm-3 fw-bold">
+                Quer voltar do inicio, trouxa? Clique aqui.
+            </button>
+            
+            <!-- Botão 2: Abre o Modal de "aviso" -->
+            <button type="button" class="btn btn-outline-secondary btn-lg px-4" data-bs-toggle="modal" data-bs-target="#alertModal">
+                Se não quiser, CLIQUE AQUI!
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal (A Janela de Diálogo Customizada) - Substitui o alert() -->
+    <div class="modal fade" id="alertModal" tabindex="-1" aria-labelledby="alertModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title" id="alertModalLabel">Aviso do Burro!</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <p class="lead">
+                        "Mas não tem o que fazer mesmo ne? Fecha isso logo."
+                    </p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Entendi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+</body>
+</html>
